@@ -14,9 +14,11 @@ matplotlib.rcParams["toolbar"] = "None"
 
 import matplotlib.pyplot as plt
 
+# Dunkles Design für die gesamte Anwendung aktivieren
+plt.style.use("dark_background")
     # Import des Slider-Elements für interaktive Eingaben
 from matplotlib.widgets import Slider
-
+from matplotlib.patches import FancyBboxPatch
 # --------------------------------------------------
 # Arbeitsschritt 1: Grundgerüst und Berechnung
 # --------------------------------------------------
@@ -52,8 +54,9 @@ for jahr in range(laufzeit + 1):
 # Aufbau des Programmfensters
 # --------------------------------------------------
 
-# Grösse des gesamten Fensters festlegen
-fig = plt.figure(figsize=(13, 7))
+# Fenster erstellen und Hintergrund dunkel färben
+fig = plt.figure(figsize=(14, 8))
+fig.patch.set_facecolor("#0F172A")
 
 # Titel des Programmfensters
 fig.canvas.manager.set_window_title("Zinseszins-Simulation")
@@ -64,20 +67,39 @@ fig.suptitle(
     fontsize=18,
     fontweight="bold"
 )
+# Funktion zum Erstellen eines Rahmens
+def erstelle_rahmen(position):
+    rahmen = FancyBboxPatch(
+        (position[0], position[1]),
+        position[2],
+        position[3],
+        boxstyle="round,pad=0.01",
+        transform=fig.transFigure,
+        facecolor="#1E293B",
+        edgecolor="#475569",
+        linewidth=1.5,
+        zorder=-1
+    )
+    fig.add_artist(rahmen)
 
+# Rahmen links und rechts
+erstelle_rahmen([0.04, 0.07, 0.32, 0.82])
+erstelle_rahmen([0.40, 0.07, 0.56, 0.82])
 # --------------------------------------------------
 # Rechter Bereich: Diagramm
 # --------------------------------------------------
 
 # Position des Diagramms:
 # [links, unten, Breite, Höhe]
-ax = fig.add_axes([0.42, 0.12, 0.54, 0.78])
+# Diagramm mit mehr Abstand zum linken Bereich
+ax = fig.add_axes([0.46, 0.18, 0.45, 0.60])
 
-# Kapitalentwicklung als Linie darstellen
+# Kapitalentwicklung als hellblaue Linie darstellen
 linie, = ax.plot(
     jahre,
     kapitalwerte,
-    linewidth=2
+    linewidth=2.5,
+    color="#38BDF8"
 )
 
 # Beschriftung des Diagramms
@@ -87,6 +109,31 @@ ax.set_ylabel("Kapital in CHF")
 
 # Gitternetz zur besseren Lesbarkeit
 ax.grid(True)
+# Markierung auf der Diagrammlinie
+markierung, = ax.plot(
+    [], [],
+    marker="o",
+    markersize=8,
+    color="#38BDF8",
+    linestyle="None",
+    visible=False
+)
+
+# Info-Kachel
+infokachel = ax.annotate(
+    "",
+    xy=(0, 0),
+    xytext=(15, 15),
+    textcoords="offset points",
+    fontsize=10,
+        color="white",
+    bbox=dict(
+        boxstyle="round,pad=0.5",
+        facecolor="#0F172A",
+        edgecolor="#38BDF8"
+    ),
+    visible=False
+)
 
 # --------------------------------------------------
 # Linker Bereich: Werte und Slider
@@ -118,10 +165,11 @@ text_startkapital = fig.text(
     0.755,
     f"{startkapital:.0f} CHF",
     fontsize=12,
+    color="white",
     bbox=dict(
         boxstyle="round,pad=0.5",
-        facecolor="white",
-        edgecolor="gray"
+        facecolor="#0F172A",
+        edgecolor="#475569"
     )
 )
 
@@ -139,7 +187,8 @@ slider_startkapital = Slider(
     valinit=startkapital,
     valstep=100
 )
-
+# Automatische Zahl rechts vom Slider ausblenden
+slider_startkapital.valtext.set_visible(False)
 # --------------------------------------------------
 # Zinssatz
 # --------------------------------------------------
@@ -157,10 +206,11 @@ text_zinssatz = fig.text(
     0.575,
     f"{zinssatz:.1f} %",
     fontsize=12,
+    color="white",
     bbox=dict(
         boxstyle="round,pad=0.5",
-        facecolor="white",
-        edgecolor="gray"
+        facecolor="#0F172A",
+        edgecolor="#475569"
     )
 )
 
@@ -179,6 +229,8 @@ slider_zinssatz = Slider(
     valstep=0.1
 )
 
+# Automatische Zahl rechts vom Slider ausblenden
+slider_zinssatz.valtext.set_visible(False)
 # --------------------------------------------------
 # Laufzeit
 # --------------------------------------------------
@@ -196,10 +248,11 @@ text_laufzeit = fig.text(
     0.395,
     f"{laufzeit} Jahre",
     fontsize=12,
+    color="white",
     bbox=dict(
         boxstyle="round,pad=0.5",
-        facecolor="white",
-        edgecolor="gray"
+        facecolor="#0F172A",
+        edgecolor="#475569"
     )
 )
 
@@ -217,7 +270,8 @@ slider_laufzeit = Slider(
     valinit=laufzeit,
     valstep=1
 )
-
+# Automatische Zahl rechts vom Slider ausblenden
+slider_laufzeit.valtext.set_visible(False)
 # --------------------------------------------------
 # Formel
 # --------------------------------------------------
@@ -246,17 +300,58 @@ text_formel = fig.text(
 # --------------------------------------------------
 # Ergebnis
 # --------------------------------------------------
-
-text_ergebnis = fig.text(
-    0.07,
-    0.12,
-    (
-        f"Endkapital nach {laufzeit} Jahren:\n"
-        f"{endkapital:.2f} CHF"
-    ),
-    fontsize=12,
-    fontweight="bold"
+# Beschreibung des Ergebnisses
+text_ergebnis_titel = fig.text(
+    0.07, 0.145,
+    f"Endkapital nach {laufzeit} Jahren:",
+    fontsize=11
 )
+
+# Endkapital separat darstellen
+text_ergebnis = fig.text(
+    0.07, 0.105,
+    f"{endkapital:.2f} CHF",
+    fontsize=15,
+    fontweight="bold",
+    color="#38BDF8"
+)
+
+# Zwei Unterstreichungen erstellen
+linie_unten_1, = plt.plot(
+    [], [],
+    color="#38BDF8",
+    linewidth=1.5,
+    transform=fig.transFigure,
+    clip_on=False
+)
+
+linie_unten_2, = plt.plot(
+    [], [],
+    color="#38BDF8",
+    linewidth=1.5,
+    transform=fig.transFigure,
+    clip_on=False
+)
+
+# Unterstreichungen an die Breite des Ergebnisses anpassen
+def unterstreiche_ergebnis():
+    renderer = fig.canvas.get_renderer()
+    textbereich = text_ergebnis.get_window_extent(renderer=renderer)
+    umrechnung = fig.transFigure.inverted()
+
+    links, _ = umrechnung.transform(
+        (textbereich.x0, textbereich.y0)
+    )
+    rechts, _ = umrechnung.transform(
+        (textbereich.x1, textbereich.y0)
+    )
+
+    linie_unten_1.set_data(
+        [links, rechts], [0.095, 0.095]
+    )
+    linie_unten_2.set_data(
+        [links, rechts], [0.090, 0.090]
+    )
 
 # --------------------------------------------------
 # Arbeitsschritt 3 / 4:
@@ -291,7 +386,9 @@ def aktualisiere_diagramm(wert):
         neue_jahre,
         neue_kapitalwerte
     )
-
+    # Info-Kachel nach einer Slideränderung ausblenden
+    markierung.set_visible(False)
+    infokachel.set_visible(False)
     # Achsen an die neue Kapitalentwicklung anpassen
     ax.relim()
     ax.autoscale_view()
@@ -336,12 +433,17 @@ def aktualisiere_diagramm(wert):
     )
 
     # Ergebnis im Programmfenster aktualisieren
-    text_ergebnis.set_text(
-        (
-            f"Endkapital nach {neue_laufzeit} Jahren:\n"
-            f"{neues_endkapital:.2f} CHF"
-        )
+    text_ergebnis_titel.set_text(
+        f"Endkapital nach {neue_laufzeit} Jahren:"
     )
+
+    text_ergebnis.set_text(
+        f"{neues_endkapital:.2f} CHF"
+    )
+
+    # Unterstreichung an das neue Ergebnis anpassen
+    fig.canvas.draw()
+    unterstreiche_ergebnis()
 
     # Diagramm neu zeichnen
     fig.canvas.draw_idle()
@@ -365,5 +467,70 @@ slider_laufzeit.on_changed(
 # --------------------------------------------------
 # Anzeige des fertigen Fensters
 # --------------------------------------------------
+# Erste Unterstreichung zeichnen
+fig.canvas.draw()
+unterstreiche_ergebnis()
+# Funktion zur Anzeige der Diagrammhilfe
+def zeige_diagrammhilfe(event):
+
+    # Prüfen, ob die Maus im Diagramm ist
+    if event.inaxes != ax or event.xdata is None:
+        markierung.set_visible(False)
+        infokachel.set_visible(False)
+        fig.canvas.draw_idle()
+        return
+
+    # Aktuelle Sliderwerte auslesen
+    aktuelles_startkapital = slider_startkapital.val
+    aktueller_zinssatz = slider_zinssatz.val
+    aktuelle_laufzeit = int(slider_laufzeit.val)
+
+    # Nächstgelegenes Jahr bestimmen
+    jahr = round(event.xdata)
+
+    if jahr < 0 or jahr > aktuelle_laufzeit:
+        markierung.set_visible(False)
+        infokachel.set_visible(False)
+        fig.canvas.draw_idle()
+        return
+
+    # Kapital für dieses Jahr berechnen
+    kapital = berechne_zinseszins(
+        aktuelles_startkapital,
+        aktueller_zinssatz,
+        jahr
+    )
+
+    # Abstand zwischen Maus und Kurvenpunkt berechnen
+    punkt_pixel = ax.transData.transform((jahr, kapital))
+
+    abstand = (
+        (event.x - punkt_pixel[0]) ** 2
+        + (event.y - punkt_pixel[1]) ** 2
+    ) ** 0.5
+
+    # Kachel nur nahe am Punkt anzeigen
+    if abstand < 20:
+        markierung.set_data([jahr], [kapital])
+        markierung.set_visible(True)
+
+        infokachel.xy = (jahr, kapital)
+        infokachel.set_text(
+            f"Jahr: {jahr}\n"
+            f"Kapital: {kapital:.2f} CHF"
+        )
+        infokachel.set_visible(True)
+    else:
+        markierung.set_visible(False)
+        infokachel.set_visible(False)
+
+    fig.canvas.draw_idle()
+
+
+# Mausbewegung mit der Funktion verbinden
+fig.canvas.mpl_connect(
+    "motion_notify_event",
+    zeige_diagrammhilfe
+)
 
 plt.show()
