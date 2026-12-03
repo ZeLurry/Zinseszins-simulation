@@ -8,6 +8,8 @@
 
 # Bibliothek von Matplotlib zur Darstellung von Diagrammen
 import matplotlib
+# Bibliothek für mathematische Prüfungen
+import math
 
     # Werkzeugleiste von Matplotlib ausblenden
 matplotlib.rcParams["toolbar"] = "None"
@@ -17,7 +19,7 @@ import matplotlib.pyplot as plt
 # Dunkles Design für die gesamte Anwendung aktivieren
 plt.style.use("dark_background")
     # Import des Slider-Elements für interaktive Eingaben
-from matplotlib.widgets import Slider
+from matplotlib.widgets import Slider, TextBox, Button
 from matplotlib.patches import FancyBboxPatch
 # --------------------------------------------------
 # Arbeitsschritt 1: Grundgerüst und Berechnung
@@ -103,7 +105,10 @@ linie, = ax.plot(
 )
 
 # Beschriftung des Diagramms
-ax.set_title("Entwicklung des Sparguthabens")
+ax.set_title(
+    "Entwicklung des Sparguthabens",
+    pad=15
+    )
 ax.set_xlabel("Jahre")
 ax.set_ylabel("Kapital in CHF")
 
@@ -142,7 +147,7 @@ infokachel = ax.annotate(
 # Überschrift des Bedienbereichs
 fig.text(
     0.07,
-    0.87,
+    0.85,
     "Einstellungen",
     fontsize=15,
     fontweight="bold"
@@ -159,19 +164,26 @@ fig.text(
     fontsize=11
 )
 
-# Feld zur Anzeige des aktuellen Startkapitals
-text_startkapital = fig.text(
-    0.07,
-    0.755,
-    f"{startkapital:.0f} CHF",
-    fontsize=12,
-    color="white",
-    bbox=dict(
-        boxstyle="round,pad=0.5",
-        facecolor="#0F172A",
-        edgecolor="#475569"
-    )
+# Position und Grösse des Eingabefeldes für das Startkapital
+achse_eingabe_startkapital = fig.add_axes(
+    [0.07, 0.745, 0.15, 0.04]
 )
+
+# Eingabefeld zur direkten Eingabe des Startkapitals
+text_startkapital = TextBox(
+    achse_eingabe_startkapital,
+    "",
+    initial=f"{startkapital:.0f}",
+    color="#0F172A",
+    hovercolor="#334155"
+)
+
+# Farbe des Rahmens festlegen
+for rahmen in achse_eingabe_startkapital.spines.values():
+    rahmen.set_color("#475569")
+
+# Einheit neben dem Eingabefeld anzeigen
+fig.text(0.23, 0.755, "CHF", fontsize=11)
 
 # Bereich für den Slider des Startkapitals
 achse_startkapital = fig.add_axes(
@@ -182,11 +194,12 @@ achse_startkapital = fig.add_axes(
 slider_startkapital = Slider(
     achse_startkapital,
     "",
-    100,
-    10000,
+    0,
+    startkapital * 2,
     valinit=startkapital,
-    valstep=100
+    valstep=1
 )
+
 # Automatische Zahl rechts vom Slider ausblenden
 slider_startkapital.valtext.set_visible(False)
 # --------------------------------------------------
@@ -200,19 +213,26 @@ fig.text(
     fontsize=11
 )
 
-# Feld zur Anzeige des aktuellen Zinssatzes
-text_zinssatz = fig.text(
-    0.07,
-    0.575,
-    f"{zinssatz:.1f} %",
-    fontsize=12,
-    color="white",
-    bbox=dict(
-        boxstyle="round,pad=0.5",
-        facecolor="#0F172A",
-        edgecolor="#475569"
-    )
+# Position und Grösse des Eingabefeldes für den Zinssatz
+achse_eingabe_zinssatz = fig.add_axes(
+    [0.07, 0.565, 0.15, 0.04]
 )
+
+# Eingabefeld zur direkten Eingabe des Zinssatzes
+text_zinssatz = TextBox(
+    achse_eingabe_zinssatz,
+    "",
+    initial=f"{zinssatz:.1f}",
+    color="#0F172A",
+    hovercolor="#334155"
+)
+
+# Farbe des Rahmens festlegen
+for rahmen in achse_eingabe_zinssatz.spines.values():
+    rahmen.set_color("#475569")
+
+# Einheit neben dem Eingabefeld anzeigen
+fig.text(0.23, 0.575, "%", fontsize=11)
 
 # Bereich für den Slider des Zinssatzes
 achse_zinssatz = fig.add_axes(
@@ -224,13 +244,14 @@ slider_zinssatz = Slider(
     achse_zinssatz,
     "",
     0,
-    10,
+    zinssatz * 2,
     valinit=zinssatz,
     valstep=0.1
 )
 
 # Automatische Zahl rechts vom Slider ausblenden
 slider_zinssatz.valtext.set_visible(False)
+
 # --------------------------------------------------
 # Laufzeit
 # --------------------------------------------------
@@ -242,19 +263,26 @@ fig.text(
     fontsize=11
 )
 
-# Feld zur Anzeige der aktuellen Laufzeit
-text_laufzeit = fig.text(
-    0.07,
-    0.395,
-    f"{laufzeit} Jahre",
-    fontsize=12,
-    color="white",
-    bbox=dict(
-        boxstyle="round,pad=0.5",
-        facecolor="#0F172A",
-        edgecolor="#475569"
-    )
+# Position und Grösse des Eingabefeldes für die Laufzeit
+achse_eingabe_laufzeit = fig.add_axes(
+    [0.07, 0.385, 0.15, 0.04]
 )
+
+# Eingabefeld zur direkten Eingabe der Laufzeit
+text_laufzeit = TextBox(
+    achse_eingabe_laufzeit,
+    "",
+    initial=f"{laufzeit}",
+    color="#0F172A",
+    hovercolor="#334155"
+)
+
+# Farbe des Rahmens festlegen
+for rahmen in achse_eingabe_laufzeit.spines.values():
+    rahmen.set_color("#475569")
+
+# Einheit neben dem Eingabefeld anzeigen
+fig.text(0.23, 0.395, "Jahre", fontsize=11)
 
 # Bereich für den Slider der Laufzeit
 achse_laufzeit = fig.add_axes(
@@ -265,13 +293,15 @@ achse_laufzeit = fig.add_axes(
 slider_laufzeit = Slider(
     achse_laufzeit,
     "",
-    1,
-    100,
+    0,
+    laufzeit * 2,
     valinit=laufzeit,
     valstep=1
 )
+
 # Automatische Zahl rechts vom Slider ausblenden
 slider_laufzeit.valtext.set_visible(False)
+
 # --------------------------------------------------
 # Formel
 # --------------------------------------------------
@@ -358,6 +388,12 @@ def unterstreiche_ergebnis():
 # Aktualisierung durch die Slider
 # --------------------------------------------------
 
+# Eingabefeld aktualisieren, ohne erneut eine Eingabe auszulösen
+def aktualisiere_textfeld(textfeld, wert):
+    textfeld.eventson = False
+    textfeld.set_val(wert)
+    textfeld.eventson = True
+
 def aktualisiere_diagramm(wert):
 
     # Aktuelle Werte aus den Slidern auslesen
@@ -397,16 +433,20 @@ def aktualisiere_diagramm(wert):
     # Wertefelder aktualisieren
     # ----------------------------------------------
 
-    text_startkapital.set_text(
-        f"{neues_startkapital:.0f} CHF"
+        # Eingabefelder mit den aktuellen Sliderwerten aktualisieren
+    aktualisiere_textfeld(
+        text_startkapital,
+        f"{neues_startkapital:.0f}"
     )
 
-    text_zinssatz.set_text(
-        f"{neuer_zinssatz:.1f} %"
+    aktualisiere_textfeld(
+        text_zinssatz,
+        f"{neuer_zinssatz:.1f}"
     )
 
-    text_laufzeit.set_text(
-        f"{neue_laufzeit} Jahre"
+    aktualisiere_textfeld(
+        text_laufzeit,
+        f"{neue_laufzeit}"
     )
 
     # ----------------------------------------------
@@ -448,6 +488,57 @@ def aktualisiere_diagramm(wert):
     # Diagramm neu zeichnen
     fig.canvas.draw_idle()
 
+# Eingegebenen Wert überprüfen und Sliderbereich dynamisch anpassen
+def verarbeite_eingabe(text, slider):
+
+    try:
+        # Eingabetext in eine Zahl umwandeln
+        wert = float(text.replace(",", "."))
+
+        # Negative und nicht endliche Werte verhindern
+        if wert < 0 or not math.isfinite(wert):
+            aktualisiere_diagramm(None)
+            return
+
+        # Startkapital und Laufzeit auf ganze Zahlen runden
+        if slider is slider_startkapital or slider is slider_laufzeit:
+            wert = round(wert)
+
+        # Zinssatz auf eine Nachkommastelle runden
+        elif slider is slider_zinssatz:
+            wert = round(wert, 1)
+
+        # Prüfen, ob das Endkapital noch berechnet werden kann
+        test_startkapital = wert if slider is slider_startkapital else slider_startkapital.val
+        test_zinssatz = wert if slider is slider_zinssatz else slider_zinssatz.val
+        test_laufzeit = int(wert if slider is slider_laufzeit else slider_laufzeit.val)
+
+        testkapital = berechne_zinseszins(
+            test_startkapital,
+            test_zinssatz,
+            test_laufzeit
+        )
+
+        if not math.isfinite(testkapital):
+            aktualisiere_diagramm(None)
+            return
+
+        # Neuen Wertebereich des Sliders festlegen
+        # Der eingegebene Wert befindet sich in der Mitte
+        slider.valmin = 0
+        slider.valmax = wert * 2 if wert > 0 else 10
+
+        # Sichtbaren Bereich des Sliders aktualisieren
+        slider.ax.set_xlim(slider.valmin, slider.valmax)
+
+        # Neuen Wert an den Slider übergeben
+        slider.set_val(wert)
+
+    except (ValueError, OverflowError):
+
+        # Bei ungültigen Eingaben bisherigen Wert beibehalten
+        aktualisiere_diagramm(None)
+
 # --------------------------------------------------
 # Slider mit der Aktualisierungsfunktion verbinden
 # --------------------------------------------------
@@ -462,6 +553,27 @@ slider_zinssatz.on_changed(
 
 slider_laufzeit.on_changed(
     aktualisiere_diagramm
+)
+
+# Eingabefelder mit den jeweiligen Slidern verbinden
+# Die Eingabe wird beim Bestätigen mit Enter verarbeitet
+
+text_startkapital.on_submit(
+    lambda text: verarbeite_eingabe(
+        text, slider_startkapital
+    )
+)
+
+text_zinssatz.on_submit(
+    lambda text: verarbeite_eingabe(
+        text, slider_zinssatz
+    )
+)
+
+text_laufzeit.on_submit(
+    lambda text: verarbeite_eingabe(
+        text, slider_laufzeit
+    )
 )
 
 # --------------------------------------------------
@@ -532,5 +644,63 @@ fig.canvas.mpl_connect(
     "motion_notify_event",
     zeige_diagrammhilfe
 )
+
+# --------------------------------------------------
+# Reset-Knopf
+# --------------------------------------------------
+
+# Position und Grösse des Reset-Knopfes festlegen
+achse_reset = fig.add_axes([0.25, 0.82, 0.09, 0.04])
+
+# Reset-Knopf erstellen und farblich gestalten
+button_reset = Button(
+    achse_reset,
+    "Reset",
+    color="#0F172A",
+    hovercolor="#334155"
+)
+
+# Schrift und Rahmen des Knopfes gestalten
+button_reset.label.set_color("white")
+button_reset.label.set_fontsize(10)
+
+for rahmen in achse_reset.spines.values():
+    rahmen.set_color("#475569")
+
+
+# Funktion zum Zurücksetzen der Einstellungen
+def reset_einstellungen(event):
+
+    # Ursprüngliche Wertebereiche der Slider wiederherstellen
+    slider_startkapital.valmax = startkapital * 2
+    slider_zinssatz.valmax = zinssatz * 2
+    slider_laufzeit.valmax = laufzeit * 2
+
+    # Sichtbare Sliderbereiche anpassen
+    slider_startkapital.ax.set_xlim(0, startkapital * 2)
+    slider_zinssatz.ax.set_xlim(0, zinssatz * 2)
+    slider_laufzeit.ax.set_xlim(0, laufzeit * 2)
+
+    # Automatische Aktualisierung vorübergehend deaktivieren
+    slider_startkapital.eventson = False
+    slider_zinssatz.eventson = False
+    slider_laufzeit.eventson = False
+
+    # Ursprüngliche Werte wiederherstellen
+    slider_startkapital.set_val(startkapital)
+    slider_zinssatz.set_val(zinssatz)
+    slider_laufzeit.set_val(laufzeit)
+
+    # Automatische Aktualisierung wieder aktivieren
+    slider_startkapital.eventson = True
+    slider_zinssatz.eventson = True
+    slider_laufzeit.eventson = True
+
+    # Diagramm, Eingabefelder, Formel und Ergebnis aktualisieren
+    aktualisiere_diagramm(None)
+
+
+# Reset-Knopf mit der Funktion verbinden
+button_reset.on_clicked(reset_einstellungen)
 
 plt.show()
