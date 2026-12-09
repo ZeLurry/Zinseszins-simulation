@@ -1,10 +1,69 @@
+# ============================================================
+# Deklaration der Nutzung generativer KI-Systeme
+# Modul Projekt Applikation, HS26
+# ============================================================
+#
+# Eingesetztes KI-System: ChatGPT (OpenAI)
+#
+# Ideenfindung und Konzeption:
+# Unterstützung bei der Konkretisierung der Projektidee sowie
+# bei der Strukturierung und Planung der sechs Arbeitsschritte.
+#
+# Erstellung von Programmcode:
+# Unterstützung durch Codebeispiele und Lösungsvorschläge
+# zur Umsetzung verschiedener Funktionen und Interaktionen.
+#
+# Korrekturen von Code-Bausteinen:
+# Unterstützung bei der Fehlersuche, Fehlerbehebung und
+# Anpassung einzelner Codeabschnitte.
+#
+# Interpretation von Code:
+# Erklärungen zur Funktionsweise von Python-Befehlen,
+# Funktionen, Bibliotheken und interaktiven Elementen.
+#
+# Erstellung von Visualisierungen:
+# Unterstützung bei der Auswahl und Verwendung von Matplotlib
+# sowie bei der Umsetzung des Diagramms, der Benutzeroberfläche
+# und der interaktiven Diagrammhilfe.
+#
+# Text- / Code-Formulierung:
+# Unterstützung bei der Formulierung von Code-Kommentaren,
+# Commit-Nachrichten und der Projektdokumentation.
+#
+# Überarbeitung und Korrektur:
+# Unterstützung bei der Überprüfung, Strukturierung und
+# Optimierung des Programmcodes.
+#
+# Weitere Einsatzbereiche:
+# Unterstützung bei der Einarbeitung in Git, GitHub und
+# Visual Studio Code sowie bei technischen Schwierigkeiten.
+#
+# Eigenleistung und Verantwortung:
+# Die KI-generierten Vorschläge und Codebeispiele wurden
+# von uns nachvollzogen, in das Programm eingebunden,
+# überprüft, angepasst und weiterentwickelt.
+# Die gestalterischen und funktionalen Entscheidungen sowie
+# die Verantwortung für das Endprodukt liegen bei uns.
+#
+# ============================================================
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Strukturierung des Entwicklungsprozesses in sechs
+# aufeinander aufbauende und dokumentierbare Arbeitsschritte.
+# Prompt (sinngemäss): Teile das Projekt in fünf bis sechs sinnvolle Arbeitsschritte für die Dokumentation auf GitHub auf.
+
 # Arbeitsschritte des Projekts
     # 1. Grundgerüst und Berechnung         (done)
     # 2. Erste Visualisierung               (done)
-    # 3. Interaktive Eingaben               (working on)
-    # 4. Dynamisches Diagramm und Vergleich (working on)
-    # 5. Sparziel und Benutzeroberfläche
-    # 6. Testing und Feinschliff
+    # 3. Interaktive Eingaben               (done)
+    # 4. Dynamisches Diagramm und Vergleich (done)
+    # 5. Sparziel und Benutzeroberfläche    (done)
+    # 6. Testing und Feinschliff            (done)
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Unterstützung bei der Auswahl geeigneter Bibliotheken
+# und bei der Verwendung der benötigten Matplotlib-Elemente.
+# Prompt (sinngemäss): Welche Python-Bibliotheken eignen sich für ein interaktives Diagramm mit Slidern und Eingabefeldern?
 
 # Bibliothek von Matplotlib zur Darstellung von Diagrammen
 import matplotlib
@@ -24,6 +83,12 @@ from matplotlib.patches import FancyBboxPatch
 # --------------------------------------------------
 # Arbeitsschritt 1: Grundgerüst und Berechnung
 # --------------------------------------------------
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschlag und Erklärung zur Umsetzung der
+# Zinseszinsberechnung als eigenständige Python-Funktion.
+# Prompt (sinngemäss): Hilf uns bei der Programmierung und Strukturierung der Zinseszinsberechnung in Python.
+
 # Funktion Berechnung des Endkapitals mit Zinseszins
 def berechne_zinseszins(startkapital, zinssatz, laufzeit):
     endkapital = startkapital * (1 + zinssatz / 100) ** laufzeit
@@ -41,6 +106,12 @@ endkapital = berechne_zinseszins(startkapital, zinssatz, laufzeit)
 # Arbeitsschritt 2: Erste Visualisierung 
 # --------------------------------------------------
 # Erstellung zwei leere Listen
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Unterstützung bei der Berechnung und grafischen
+# Darstellung der Kapitalentwicklung über mehrere Jahre.
+# Prompt (sinngemäss): Wie kann die Kapitalentwicklung mit Matplotlib in einem Liniendiagramm dargestellt werden?
+
 jahre = []
 kapitalwerte = []
 
@@ -51,6 +122,12 @@ for jahr in range(laufzeit + 1):
     # Jahr und berechneten Kapitalwert in den Listen speichern
     jahre.append(jahr)
     kapitalwerte.append(kapital)
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschläge zur Umsetzung unserer eigenen
+# Projektskizze, zur Positionierung der Elemente und zur
+# Gestaltung der Benutzeroberfläche im Dark Mode.
+# Prompt (sinngemäss): Passe das Programmfenster unserer Skizze an, mit Einstellungen links und einem Diagramm rechts. Ergänze einen Dark Mode und Rahmen um die beiden Bereiche.
 
 # --------------------------------------------------
 # Aufbau des Programmfensters
@@ -114,6 +191,12 @@ ax.set_ylabel("Kapital in CHF")
 
 # Gitternetz zur besseren Lesbarkeit
 ax.grid(True)
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschläge zur Erstellung einer Markierung
+# und einer dynamischen Info-Kachel im Diagramm.
+# Prompt (sinngemäss): Beim Berühren der Diagrammlinie sollen das entsprechende Jahr und der Kapitalwert angezeigt werden.
+
 # Markierung auf der Diagrammlinie
 markierung, = ax.plot(
     [], [],
@@ -139,6 +222,11 @@ infokachel = ax.annotate(
     ),
     visible=False
 )
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Unterstützung durch Codebeispiele zur Erstellung
+# und Positionierung von Slidern und Texteingabefeldern.
+# Prompt (sinngemäss): Erstelle Eingabefelder für Startkapital, Zinssatz und Laufzeit mit jeweils einem Slider darunter. Die Werte sollen auch direkt eingegeben werden können.
 
 # --------------------------------------------------
 # Linker Bereich: Werte und Slider
@@ -202,6 +290,7 @@ slider_startkapital = Slider(
 
 # Automatische Zahl rechts vom Slider ausblenden
 slider_startkapital.valtext.set_visible(False)
+
 # --------------------------------------------------
 # Zinssatz
 # --------------------------------------------------
@@ -302,6 +391,11 @@ slider_laufzeit = Slider(
 # Automatische Zahl rechts vom Slider ausblenden
 slider_laufzeit.valtext.set_visible(False)
 
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschläge zur Darstellung einer dynamischen
+# mathematischen Formel und des berechneten Endkapitals.
+# Prompt (sinngemäss): Stelle die Zinseszinsformel mit den aktuellen Eingabewerten dar und zeige darunter das Ergebnis.
+
 # --------------------------------------------------
 # Formel
 # --------------------------------------------------
@@ -346,6 +440,11 @@ text_ergebnis = fig.text(
     color="#38BDF8"
 )
 
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Unterstützung bei der dynamischen Anpassung der
+# doppelten Unterstreichung an die Breite des Ergebnisses.
+# Prompt (sinngemäss): Das berechnete Endkapital soll doppelt unterstrichen werden, unabhängig von der Länge der Zahl.
+
 # Zwei Unterstreichungen erstellen
 linie_unten_1, = plt.plot(
     [], [],
@@ -387,6 +486,12 @@ def unterstreiche_ergebnis():
 # Arbeitsschritt 3 / 4:
 # Aktualisierung durch die Slider
 # --------------------------------------------------
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschläge zur Synchronisierung der Eingabefelder
+# und Slider sowie zur dynamischen Aktualisierung des Diagramms,
+# der Formel und des Endkapitals.
+# Prompt (sinngemäss): Wie können die Slider und Eingabefelder miteinander verbunden werden, damit sich alle angezeigten Werte und das Diagramm automatisch aktualisieren?
 
 # Eingabefeld aktualisieren, ohne erneut eine Eingabe auszulösen
 def aktualisiere_textfeld(textfeld, wert):
@@ -488,6 +593,11 @@ def aktualisiere_diagramm(wert):
     # Diagramm neu zeichnen
     fig.canvas.draw_idle()
 
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschläge zur Überprüfung von Zahleneingaben
+# und zur dynamischen Anpassung der Wertebereiche der Slider.
+# Prompt (sinngemäss): Der manuell eingegebene Wert soll sich jeweils in der Mitte des Sliders befinden, anstatt durch einen festen maximalen Wert eingeschränkt zu werden.
+
 # Eingegebenen Wert überprüfen und Sliderbereich dynamisch anpassen
 def verarbeite_eingabe(text, slider):
 
@@ -539,6 +649,11 @@ def verarbeite_eingabe(text, slider):
         # Bei ungültigen Eingaben bisherigen Wert beibehalten
         aktualisiere_diagramm(None)
 
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Unterstützung bei der Verwendung von Ereignisfunktionen
+# und Lambda-Ausdrücken zur Verknüpfung der interaktiven Elemente.
+# Prompt (sinngemäss): Wie können Slider und Texteingabefelder mit den entsprechenden Aktualisierungsfunktionen verbunden werden?
+
 # --------------------------------------------------
 # Slider mit der Aktualisierungsfunktion verbinden
 # --------------------------------------------------
@@ -582,6 +697,14 @@ text_laufzeit.on_submit(
 # Erste Unterstreichung zeichnen
 fig.canvas.draw()
 unterstreiche_ergebnis()
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschläge zur Erkennung der Mausposition,
+# zur Berechnung des nächstgelegenen Kurvenpunkts und zur
+# Anzeige der entsprechenden Kapitalwerte.
+# Prompt (sinngemäss): Beim Berühren der Diagrammlinie mit
+# der Maus soll eine Info-Kachel mit Jahr und Kapital erscheinen.
+
 # Funktion zur Anzeige der Diagrammhilfe
 def zeige_diagrammhilfe(event):
 
