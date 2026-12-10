@@ -1,4 +1,21 @@
 # ============================================================
+# Verwendete Bibliotheken
+# ============================================================
+#
+# Matplotlib:
+# Externe Python-Bibliothek zur grafischen Darstellung,
+# Erstellung interaktiver Elemente und Gestaltung des
+# Programmfensters.
+# Quelle: https://matplotlib.org/
+#
+# math:
+# Bestandteil der Python-Standardbibliothek.
+# Verwendung zur mathematischen Überprüfung von Eingabewerten.
+# Quelle: https://docs.python.org/3/library/math.html
+#
+# ============================================================
+
+# ============================================================
 # Deklaration der Nutzung generativer KI-Systeme
 # Modul Projekt Applikation, HS26
 # ============================================================
@@ -115,7 +132,7 @@ endkapital = berechne_zinseszins(startkapital, zinssatz, laufzeit)
 jahre = []
 kapitalwerte = []
 
-    # Ergebnis auf zwei Nachkommastellen gerundet
+    # Berechnung der Kapitalentwicklung für jedes Jahr
 for jahr in range(laufzeit + 1):
     kapital = berechne_zinseszins(startkapital, zinssatz, jahr)
 
@@ -702,8 +719,7 @@ unterstreiche_ergebnis()
 # Nutzung: Codevorschläge zur Erkennung der Mausposition,
 # zur Berechnung des nächstgelegenen Kurvenpunkts und zur
 # Anzeige der entsprechenden Kapitalwerte.
-# Prompt (sinngemäss): Beim Berühren der Diagrammlinie mit
-# der Maus soll eine Info-Kachel mit Jahr und Kapital erscheinen.
+# Prompt (sinngemäss): Beim Berühren der Diagrammlinie mit der Maus soll eine Info-Kachel mit Jahr und Kapital erscheinen.
 
 # Funktion zur Anzeige der Diagrammhilfe
 def zeige_diagrammhilfe(event):
@@ -767,6 +783,11 @@ fig.canvas.mpl_connect(
     "motion_notify_event",
     zeige_diagrammhilfe
 )
+
+# KI-Unterstützung: ChatGPT (OpenAI)
+# Nutzung: Codevorschlag zur Erstellung eines Reset-Knopfes,
+# der die ursprünglichen Werte und Sliderbereiche wiederherstellt.
+# Prompt: Ein reset knopf wäre jetzt noch gut.
 
 # --------------------------------------------------
 # Reset-Knopf
